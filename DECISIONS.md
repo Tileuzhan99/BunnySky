@@ -33,3 +33,11 @@
 - 2026-11-25 Music switches with a 1.5 s crossfade between two AudioSources; the fade uses unscaled time, and the mixer update mode is unscaled, so both work while the game is paused.
 - 2026-11-25 All SFX go through SoundManager.Play with a random pitch 0.92–1.08, so repeated jumps, shots and coins don't sound the same. Enemy sounds are in their data assets; the wind-up sound plays at the start of the wind-up, so you hear an attack before it lands.
 - 2026-11-25 Sliders use decibels (Log10 × 20). A slider at 0 would be Log10(0) = -infinity, so the slider minimum is 0.0001 (-80 dB, silent).
+
+## Week 13 · Juice pass (Assignment 13)
+
+- 2026-12-02 Switched from the Built-in pipeline to URP, because Shader Graph and URP Volumes need it. The models were reimported so their materials became URP Lit; bullets and fireballs got brighter emission so bloom makes them glow.
+- 2026-12-02 Made a HitFlash Shader Graph (Lerp from the base color to a flash color + emission) and gave it to every enemy. The flash amount is set per enemy with a MaterialPropertyBlock, so hitting one crab does not flash the others.
+- 2026-12-02 One GameFeel script reports every event (hit, death, hurt, pickup, dust, win) and decides the particles, shake and hit stop. Game scripts only say what happened; tuning is in Juice.asset.
+- 2026-12-02 Problem: hit stop changes Time.timeScale, so it could unpause the game or stay stuck at 0.02 if the level reloads. Fix: it only sets time back to 1 if timeScale is still the hit-stop value, and OnDestroy restores it.
+- 2026-12-02 Problem: the enemy wind-up tint tried to recolor the bee's laser, which has no _BaseColor. Now only materials with _BaseColor are tinted. Readability: bursts are short and small, nothing is drawn over the on-screen controls, and EFFECTS ON/OFF in Settings is used for the before/after video.
