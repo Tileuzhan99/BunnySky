@@ -4,7 +4,7 @@ A blaster-wielding bunny hops across floating sky islands, collects coins and fi
 
 - **Genre:** 3D action platformer, third-person
 - **Platform:** Android, landscape
-- **Engine:** Unity 6000.6.0f1, Built-in Render Pipeline, Input System, AI Navigation, uGUI + TextMeshPro
+- **Engine:** Unity 6000.6.0f1, Universal Render Pipeline (URP), Input System, AI Navigation, uGUI + TextMeshPro
 - **Course:** Game Development Fundamentals, RK2 (weeks 9–13) · Kadirbek
 
 ## Scenes
@@ -88,6 +88,16 @@ Master
 | Lose (death, fall, time up) | `lose.wav` |
 | Music: menu / levels / boss | `menu_music.wav` / `music.wav` / `bossmusic.wav` |
 
+## Game feel (juice)
+
+- **URP** (Universal Render Pipeline 17.6) with `Assets/Settings/URP_Mobile.asset` (HDR for bloom, MSAA 2x).
+- **Post-processing:** global Volume with `Assets/Settings/PostProcessing.asset` — Bloom (threshold 0.95, intensity 0.7), Color Adjustments (contrast 10, saturation 15), Vignette (0.28).
+- **Shader Graph:** `Assets/Shaders/HitFlash.shadergraph` on every enemy. `Base Color = Lerp(Base, Flash, FlashAmount)`, `Emission = Flash × FlashAmount`; `GameFeel` animates `_FlashAmount` 1 → 0 in 0.15 s through a MaterialPropertyBlock when an enemy is hit.
+- **Particles** (`Assets/Prefabs/FX`): HitSparks (hit), DeathPuff (enemy death), PickupSparkle (coin / heart), Dust (jump and landing), WinConfetti (level complete).
+- **Screen shake** on player hurt and enemy death; **hit stop** (`timeScale` 0.02 for 0.06 s) that always returns time to 1 — it does not override pause, and `OnDestroy` restores time if the scene changes.
+- All numbers and effect prefabs live in `Assets/Data/Effects/Juice.asset`.
+- **Settings → EFFECTS ON/OFF** turns everything off for before/after comparison. **FPS counter** at the bottom of the HUD; target 60 fps.
+
 ## Enemies
 
 | Enemy | Model | States | How to beat it |
@@ -112,6 +122,8 @@ Assets/
   Data/        ScriptableObject assets (player, items, projectiles, enemies, levels)
   Levels/      level layout prefabs + Level 3 NavMesh
   Audio/       sounds, music, MainMixer
+  Settings/    URP pipeline asset, post-processing profile
+  Shaders/     HitFlash Shader Graph
   Prefabs/     player, enemies, pickups, hazards, projectiles, SoundManager
   Scenes/      Menu, Game, Boss, Win
   Scripts/
@@ -123,6 +135,7 @@ Assets/
     Save/      SaveData, SaveSystem, SaveOnPause
     UI/        Menu, LevelSelect, SettingsMenu, PauseMenu, SafeArea
     Audio/     SoundManager, ClickSound
+    Effects/   GameFeel, FpsCounter
 ```
 
 Decisions are logged in [DECISIONS.md](DECISIONS.md). GDD: [Docs/BunnySky_GDD.pdf](Docs/BunnySky_GDD.pdf).

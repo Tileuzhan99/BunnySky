@@ -101,6 +101,7 @@ public class LevelLoader : MonoBehaviour
         float best = SaveSystem.CompleteLevel(levelIndex, time);
 
         SoundManager.Play(SoundManager.instance.winSound);
+        GameFeel.OnWin(player.transform.position);
         pauseButton.SetActive(false);
         pauseMenu.enabled = false;
         completeText.text = "Time " + FormatTime(time) + "    Best " + FormatTime(best);

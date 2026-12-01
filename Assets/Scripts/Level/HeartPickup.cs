@@ -10,6 +10,7 @@ public class HeartPickup : MonoBehaviour
         if (health != null)
         {
             health.Heal(items.heartHeal);
+            GameFeel.OnPickup(transform.position);
             Destroy(gameObject);
         }
     }

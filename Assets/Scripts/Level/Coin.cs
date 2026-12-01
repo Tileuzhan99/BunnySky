@@ -10,6 +10,7 @@ public class Coin : MonoBehaviour
         if (player != null)
         {
             player.AddCoin(items.coinValue);
+            GameFeel.OnPickup(transform.position);
             Destroy(gameObject);
         }
     }

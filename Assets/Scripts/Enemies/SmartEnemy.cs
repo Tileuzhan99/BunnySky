@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SmartEnemy : Enemy
@@ -6,8 +7,8 @@ public class SmartEnemy : Enemy
     protected Animator anim;
 
     SmartEnemyStats senses;
-    Material[] materials;
-    Color[] baseColors;
+    List<Material> materials = new List<Material>();
+    List<Color> baseColors = new List<Color>();
 
     protected virtual void Start()
     {
@@ -15,19 +16,13 @@ public class SmartEnemy : Enemy
         player = GameObject.FindWithTag("Player").transform;
         anim = GetComponentInChildren<Animator>();
 
-        Renderer[] renderers = GetComponentsInChildren<Renderer>();
-        int count = 0;
-        foreach (Renderer r in renderers) count += r.materials.Length;
-        materials = new Material[count];
-        baseColors = new Color[count];
-        int i = 0;
-        foreach (Renderer r in renderers)
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
             foreach (Material m in r.materials)
             {
-                materials[i] = m;
-                baseColors[i] = m.color;
-                i++;
+                if (!m.HasProperty("_BaseColor")) continue;
+                materials.Add(m);
+                baseColors.Add(m.GetColor("_BaseColor"));
             }
         }
     }
@@ -91,9 +86,9 @@ public class SmartEnemy : Enemy
 
     protected void Tint(Color color, float amount)
     {
-        for (int i = 0; i < materials.Length; i++)
+        for (int i = 0; i < materials.Count; i++)
         {
-            materials[i].color = Color.Lerp(baseColors[i], color, amount);
+            materials[i].SetColor("_BaseColor", Color.Lerp(baseColors[i], color, amount));
         }
     }
 
