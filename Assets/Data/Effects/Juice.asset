@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543cf76909ffc0843a63842b8485bbc7, type: 3}
+  m_Name: Juice
+  m_EditorClassIdentifier: Assembly-CSharp::JuiceData
+  targetFrameRate: 60
+  hitEffect: {fileID: 3868914819056642860, guid: 5d97e5c75dd1be84ba4b2d50870dd906, type: 3}
+  deathEffect: {fileID: 6467941272076895957, guid: ce5d07f569f4fd247820e7cbd4f4bd24, type: 3}
+  pickupEffect: {fileID: 348318250214210949, guid: 7b8a64bc6d049434fb64efa0c9c5a661, type: 3}
+  dustEffect: {fileID: 5810289847933173201, guid: 0d08762d169f9a54bb57e7766005bd05, type: 3}
+  winEffect: {fileID: 214939803046412963, guid: 95f955d245715f24b99b7eb2796fd5f2, type: 3}
+  hurtShake: 0.25
+  hurtShakeTime: 0.25
+  killShake: 0.15
+  killShakeTime: 0.15
+  hitStopTime: 0.06
+  hitStopScale: 0.02
+  flashTime: 0.15
