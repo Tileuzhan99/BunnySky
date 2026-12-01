@@ -6,10 +6,18 @@ public class CameraFollow : MonoBehaviour
     public Vector3 offset;
     public float smooth;
 
+    Vector3 smoothPosition;
+
+    void Start()
+    {
+        smoothPosition = transform.position;
+    }
+
     void LateUpdate()
     {
         Vector3 wanted = target.position + offset;
-        transform.position = Vector3.Lerp(transform.position, wanted, smooth * Time.deltaTime);
+        smoothPosition = Vector3.Lerp(smoothPosition, wanted, smooth * Time.deltaTime);
+        transform.position = smoothPosition + GameFeel.CameraShake();
         transform.LookAt(target.position + Vector3.up);
     }
 }

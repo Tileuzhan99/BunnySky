@@ -40,6 +40,7 @@ public class Player : MonoBehaviour
         if (onGround)
         {
             rb.AddForce(Vector3.up * stats.jumpForce, ForceMode.Impulse);
+            GameFeel.OnDust(transform.position);
             SoundManager.Play(jumpSound);
         }
     }
@@ -56,7 +57,13 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        bool wasOnGround = onGround;
         onGround = Physics.Raycast(transform.position + Vector3.up * stats.groundCheckHeight, Vector3.down, stats.groundCheckDistance);
+
+        if (onGround && !wasOnGround)
+        {
+            GameFeel.OnDust(transform.position);
+        }
 
         anim.SetFloat("Speed", move.magnitude);
         anim.SetBool("OnGround", onGround);

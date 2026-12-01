@@ -10,6 +10,7 @@ public class SaveData
     public bool bossBeaten;
     public float musicVolume = 1f;
     public float soundVolume = 1f;
+    public bool effectsOn = true;
 
     public void Fix()
     {

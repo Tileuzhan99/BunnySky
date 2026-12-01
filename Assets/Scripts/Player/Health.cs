@@ -29,6 +29,7 @@ public class Health : MonoBehaviour
 
         hp -= damage;
         ShowHearts();
+        GameFeel.OnPlayerHurt(transform.position + Vector3.up);
         if (hp <= 0)
         {
             Die();
