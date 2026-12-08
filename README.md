@@ -138,7 +138,7 @@ Assets/
     Effects/   GameFeel, FpsCounter
 ```
 
-Decisions are logged in [DECISIONS.md](DECISIONS.md). GDD: [Docs/BunnySky_GDD.pdf](Docs/BunnySky_GDD.pdf).
+Decisions are logged in [DECISIONS.md](DECISIONS.md). GDD: [docs/BunnySky_GDD.pdf](docs/BunnySky_GDD.pdf).
 
 ## Assets and licenses
 
