@@ -12,7 +12,7 @@ public class Menu : MonoBehaviour
     void Start()
     {
         if (mainPanel != null) ShowMain();
-        if (messageText != null) messageText.text = SaveSystem.message;
+        if (messageText != null && SaveSystem.message != "") messageText.text = Localization.Get(SaveSystem.message);
     }
 
     public void ShowMain()

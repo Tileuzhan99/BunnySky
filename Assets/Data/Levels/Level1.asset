@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de73eab608d432c4c907a3350f7cc9a4, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  title: LEVEL 1
-  hint: Collect 5 coins and reach the flag!
+  title: level_1
+  hint: level1_hint
   layout: {fileID: 692196105687736697, guid: 802632e3a04a94945ac0c6e58bd25cde, type: 3}
   music: {fileID: 8300000, guid: 89fe7218ea27e704cb833aafb6211ee4, type: 3}
   playerStart: {x: 0, y: 0, z: 0}
