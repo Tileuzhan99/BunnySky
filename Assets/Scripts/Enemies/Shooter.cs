@@ -62,7 +62,7 @@ public class Shooter : SmartEnemy
     void Shoot()
     {
         Quaternion rotation = Quaternion.LookRotation(PlayerChest() - firePoint.position);
-        Instantiate(shotPrefab, firePoint.position, rotation);
+        Pool.Spawn(shotPrefab, firePoint.position, rotation);
 
         laser.enabled = false;
         ClearTint();
