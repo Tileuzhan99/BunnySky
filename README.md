@@ -88,6 +88,14 @@ Master
 | Lose (death, fall, time up) | `lose.wav` |
 | Music: menu / levels / boss | `menu_music.wav` / `music.wav` / `bossmusic.wav` |
 
+## Release (store-ready build)
+
+- **Version** 1.1.0 (version code 2), signed **Android App Bundle**, IL2CPP, ARM64. The upload keystore is kept **outside** the repository (`*.keystore` is in `.gitignore`).
+- **Ads (Google AdMob, test IDs only):** `AdsManager` + `Assets/Data/Ads/AdsData.asset`. Banner only in the menu; interstitial between levels, at least 180 s apart; rewarded ad in the pause menu gives **+30 s** only inside the `OnUserEarnedReward` callback.
+- **Privacy policy:** https://tileuzhan99.github.io/BunnySky/privacy.html (`docs/privacy.html`, English / Русский / Қазақша).
+- **Languages:** English, Russian, Kazakh. `Localization` + `LocalizedText`, table in `Assets/Resources/Localization.asset`, language saved in `save.json`. Font: Liberation Sans with a dynamic fallback that covers ә ғ қ ң ө ұ ү һ і.
+- **Object pooling:** `Pool` (UnityEngine.Pool.ObjectPool) for bullets, fireballs, stingers and all particles; Settings → POOLING ON/OFF for the GC Alloc comparison in the Profiler.
+
 ## Game feel (juice)
 
 - **URP** (Universal Render Pipeline 17.6) with `Assets/Settings/URP_Mobile.asset` (HDR for bloom, MSAA 2x).
@@ -133,9 +141,10 @@ Assets/
     Level/     LevelLoader, Coin, HeartPickup, Hazard, Portal
     Player/    Player, Health, CameraFollow
     Save/      SaveData, SaveSystem, SaveOnPause
-    UI/        Menu, LevelSelect, SettingsMenu, PauseMenu, SafeArea
+    UI/        Menu, LevelSelect, SettingsMenu, PauseMenu, SafeArea, Localization, LocalizedText
     Audio/     SoundManager, ClickSound
-    Effects/   GameFeel, FpsCounter
+    Ads/       AdsManager
+    Effects/   GameFeel, FpsCounter, Pool, Pooled
 ```
 
 Decisions are logged in [DECISIONS.md](DECISIONS.md). GDD: [docs/BunnySky_GDD.pdf](docs/BunnySky_GDD.pdf).
@@ -154,6 +163,11 @@ Decisions are logged in [DECISIONS.md](DECISIONS.md). GDD: [docs/BunnySky_GDD.pd
 | `click.wav`, `enemy_hit.wav`, `enemy_die.wav`, `bite.wav`, `sting.wav`, `dash.wav`, `complete.wav`, `lose.wav`, `menu_music.wav` | generated with a Python synth script (Assignment 12) | own work, CC0 1.0 |
 
 No third-party audio is used.
+
+### Plugins
+
+- [Google Mobile Ads Unity plugin](https://github.com/googleads/googleads-mobile-unity) 11.7.0 — Apache License 2.0
+- External Dependency Manager for Unity — Apache License 2.0
 
 ### Other
 - Font: Liberation Sans (TextMeshPro default) — SIL Open Font License

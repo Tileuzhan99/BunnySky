@@ -41,3 +41,11 @@
 - 2026-12-02 One GameFeel script reports every event (hit, death, hurt, pickup, dust, win) and decides the particles, shake and hit stop. Game scripts only say what happened; tuning is in Juice.asset.
 - 2026-12-02 Problem: hit stop changes Time.timeScale, so it could unpause the game or stay stuck at 0.02 if the level reloads. Fix: it only sets time back to 1 if timeScale is still the hit-stop value, and OnDestroy restores it.
 - 2026-12-02 Problem: the enemy wind-up tint tried to recolor the bee's laser, which has no _BaseColor. Now only materials with _BaseColor are tinted. Readability: bursts are short and small, nothing is drawn over the on-screen controls, and EFFECTS ON/OFF in Settings is used for the before/after video.
+
+## Weeks 14–15 · Release sprint (Assignment 14–15)
+
+- 2026-12-08 Added the Google Mobile Ads plugin 11.7.0 with Google's test IDs only. One AdsManager for the whole game: the banner is shown only in the menu scene, interstitials only between levels and never less than 3 minutes apart, and the rewarded ad gives +30 s only inside the reward callback — closing the ad early gives nothing.
+- 2026-12-08 Localization in English, Russian and Kazakh with a small own system (a table asset + LocalizedText) instead of the Unity Localization package, because the game has only ~40 strings. The TMP default atlas has no Cyrillic, so I added a dynamic Liberation Sans fallback; it has every Kazakh letter (ә ғ қ ң ө ұ ү һ і). Longer Russian/Kazakh words use TMP auto-size so they fit the buttons.
+- 2026-12-08 ObjectPool for bullets, fireballs, stingers and particles. Problem: pooled objects belong to the scene and are destroyed on scene load, so the pools are cleared on every scene load. Problem: a bullet could be returned twice (hit + timeout in the same frame) — Despawn ignores objects that are already inactive.
+- 2026-12-08 Signed AAB (version 1.1.0, code 2). The keystore and its password live outside the repository; .gitignore blocks *.keystore so it can never be committed by accident.
+- 2026-12-08 The plugin's .meta files used an old importer format and Unity ignored their platform settings, so the Android libraries could be missing from the build. Re-saved them.
