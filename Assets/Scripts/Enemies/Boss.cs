@@ -71,7 +71,7 @@ public class Boss : Enemy
         {
             float angle = (i - count / 2) * data.fanAngle;
             Quaternion rotation = firePoint.rotation * Quaternion.Euler(0f, angle, 0f);
-            Instantiate(fireballPrefab, firePoint.position, rotation);
+            Pool.Spawn(fireballPrefab, firePoint.position, rotation);
         }
     }
 }

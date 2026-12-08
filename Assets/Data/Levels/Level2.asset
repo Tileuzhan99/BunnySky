@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de73eab608d432c4c907a3350f7cc9a4, type: 3}
   m_Name: Level2
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  title: LEVEL 2
-  hint: Collect 7 coins! Watch out for crabs and the bee.
+  title: level_2
+  hint: level2_hint
   layout: {fileID: 647743927711916411, guid: 106a93777ec831f44953e0df4fe92648, type: 3}
   music: {fileID: 8300000, guid: 89fe7218ea27e704cb833aafb6211ee4, type: 3}
   playerStart: {x: 0, y: 0, z: 0}

@@ -50,7 +50,7 @@ public class Player : MonoBehaviour
         if (Time.time > nextFireTime)
         {
             nextFireTime = Time.time + stats.fireCooldown;
-            Instantiate(bulletPrefab, firePoint.position, transform.rotation);
+            Pool.Spawn(bulletPrefab, firePoint.position, transform.rotation);
             SoundManager.Play(shootSound);
         }
     }

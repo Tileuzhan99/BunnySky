@@ -63,14 +63,14 @@ public class GameFeel : MonoBehaviour
     public static void OnEnemyHit(Vector3 position, Renderer[] renderers)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.hitEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.hitEffect, position, Quaternion.identity);
         instance.StartCoroutine(instance.Flash(renderers));
     }
 
     public static void OnEnemyDeath(Vector3 position)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.deathEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.deathEffect, position, Quaternion.identity);
         instance.Shake(instance.data.killShake, instance.data.killShakeTime);
         instance.HitStop();
     }
@@ -78,7 +78,7 @@ public class GameFeel : MonoBehaviour
     public static void OnPlayerHurt(Vector3 position)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.hitEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.hitEffect, position, Quaternion.identity);
         instance.Shake(instance.data.hurtShake, instance.data.hurtShakeTime);
         instance.HitStop();
     }
@@ -86,19 +86,19 @@ public class GameFeel : MonoBehaviour
     public static void OnPickup(Vector3 position)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.pickupEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.pickupEffect, position, Quaternion.identity);
     }
 
     public static void OnDust(Vector3 position)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.dustEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.dustEffect, position, Quaternion.identity);
     }
 
     public static void OnWin(Vector3 position)
     {
         if (!Ready()) return;
-        Instantiate(instance.data.winEffect, position, Quaternion.identity);
+        Pool.Spawn(instance.data.winEffect, position, Quaternion.identity);
     }
 
     void Shake(float strength, float time)

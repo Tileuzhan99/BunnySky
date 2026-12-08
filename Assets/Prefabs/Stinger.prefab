@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1134388145074690780}
   - component: {fileID: 1674248911755950226}
   - component: {fileID: 4381156820627948053}
+  - component: {fileID: 3731463807841656001}
   m_Layer: 0
   m_Name: Stinger
   m_TagString: Untagged
@@ -274,3 +275,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
   data: {fileID: 11400000, guid: 0d2649e3ce52c7f46b0862271c041b5c, type: 2}
+--- !u!114 &3731463807841656001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 215278391571824958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b553cde91f40e6a468f6564a3a0163d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pooled
+  prefab: {fileID: 0}

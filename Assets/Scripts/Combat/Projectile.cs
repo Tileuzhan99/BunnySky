@@ -4,14 +4,22 @@ public class Projectile : MonoBehaviour
 {
     public ProjectileData data;
 
-    void Start()
+    float timeLeft;
+
+    void OnEnable()
     {
-        Destroy(gameObject, data.lifeTime);
+        timeLeft = data.lifeTime;
     }
 
     void Update()
     {
         transform.position += transform.forward * data.speed * Time.deltaTime;
+
+        timeLeft -= Time.deltaTime;
+        if (timeLeft <= 0f)
+        {
+            Pool.Despawn(gameObject);
+        }
     }
 
     void OnTriggerEnter(Collider other)

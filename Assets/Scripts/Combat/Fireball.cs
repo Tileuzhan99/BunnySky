@@ -8,7 +8,7 @@ public class Fireball : Projectile
         if (health != null)
         {
             health.TakeDamage(data.damage);
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
         }
     }
 }

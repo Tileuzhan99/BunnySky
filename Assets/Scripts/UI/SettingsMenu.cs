@@ -7,12 +7,14 @@ public class SettingsMenu : MonoBehaviour
     public Slider musicSlider;
     public Slider soundSlider;
     public TextMeshProUGUI effectsLabel;
+    public TextMeshProUGUI languageLabel;
+    public TextMeshProUGUI poolingLabel;
 
     void OnEnable()
     {
         musicSlider.SetValueWithoutNotify(SaveSystem.Data.musicVolume);
         soundSlider.SetValueWithoutNotify(SaveSystem.Data.soundVolume);
-        ShowEffects();
+        ShowLabels();
     }
 
     public void SetMusic(float value)
@@ -33,13 +35,30 @@ public class SettingsMenu : MonoBehaviour
     {
         SaveSystem.Data.effectsOn = !SaveSystem.Data.effectsOn;
         SaveSystem.Save();
-        ShowEffects();
+        ShowLabels();
         if (GameFeel.instance != null) GameFeel.instance.ApplyPostProcessing();
     }
 
-    void ShowEffects()
+    public void ChangeLanguage()
     {
-        if (SaveSystem.Data.effectsOn) effectsLabel.text = "EFFECTS: ON";
-        else effectsLabel.text = "EFFECTS: OFF";
+        Localization.NextLanguage();
+        ShowLabels();
+    }
+
+    public void TogglePooling()
+    {
+        Pool.usePooling = !Pool.usePooling;
+        ShowLabels();
+    }
+
+    void ShowLabels()
+    {
+        if (SaveSystem.Data.effectsOn) effectsLabel.text = Localization.Get("effects_on");
+        else effectsLabel.text = Localization.Get("effects_off");
+
+        languageLabel.text = Localization.Get("language");
+
+        if (Pool.usePooling) poolingLabel.text = Localization.Get("pooling_on");
+        else poolingLabel.text = Localization.Get("pooling_off");
     }
 }

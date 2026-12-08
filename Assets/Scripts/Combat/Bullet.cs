@@ -8,7 +8,7 @@ public class Bullet : Projectile
         if (enemy != null)
         {
             enemy.TakeHit(data.damage);
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
         }
     }
 }

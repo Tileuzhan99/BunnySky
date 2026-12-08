@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de73eab608d432c4c907a3350f7cc9a4, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  title: LEVEL 3
-  hint: Red flash = attack! Hide behind crates.
+  title: level_3
+  hint: level3_hint
   layout: {fileID: 7302385254080202408, guid: 9d04e1b79814607429cd090a7ec9a7ac, type: 3}
   music: {fileID: 8300000, guid: 89fe7218ea27e704cb833aafb6211ee4, type: 3}
   playerStart: {x: 0, y: 0, z: -2}

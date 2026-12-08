@@ -47,7 +47,7 @@ public static class SaveSystem
         catch (System.Exception e)
         {
             data = new SaveData();
-            message = "Save file was broken - starting with default progress";
+            message = "save_broken";
             Debug.LogWarning("Broken save file, using defaults: " + e.Message);
         }
     }

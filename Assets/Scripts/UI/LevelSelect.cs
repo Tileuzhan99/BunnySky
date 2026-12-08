@@ -26,17 +26,18 @@ public class LevelSelect : MonoBehaviour
             bool open = i < save.unlockedLevels;
             levelButtons[i].interactable = open;
 
-            string name = "LEVEL " + (i + 1);
-            if (!open) levelLabels[i].text = name + "\n<size=60%>LOCKED</size>";
-            else if (save.bestTimes[i] > 0f) levelLabels[i].text = name + "\n<size=60%>BEST " + LevelLoader.FormatTime(save.bestTimes[i]) + "</size>";
+            string name = string.Format(Localization.Get("level_n"), i + 1);
+            if (!open) levelLabels[i].text = name + "\n<size=60%>" + Localization.Get("locked") + "</size>";
+            else if (save.bestTimes[i] > 0f) levelLabels[i].text = name + "\n<size=60%>" + Localization.Get("best") + " " + LevelLoader.FormatTime(save.bestTimes[i]) + "</size>";
             else levelLabels[i].text = name;
         }
 
         bool bossOpen = save.unlockedLevels > levelButtons.Length;
         bossButton.interactable = bossOpen;
-        if (!bossOpen) bossLabel.text = "BOSS\n<size=60%>LOCKED</size>";
-        else if (save.bossBeaten) bossLabel.text = "BOSS\n<size=60%>BEATEN</size>";
-        else bossLabel.text = "BOSS";
+        string boss = Localization.Get("boss");
+        if (!bossOpen) bossLabel.text = boss + "\n<size=60%>" + Localization.Get("locked") + "</size>";
+        else if (save.bossBeaten) bossLabel.text = boss + "\n<size=60%>" + Localization.Get("beaten") + "</size>";
+        else bossLabel.text = boss;
     }
 
     public void PlayLevel(int index)

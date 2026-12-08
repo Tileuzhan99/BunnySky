@@ -41,8 +41,8 @@ public class LevelLoader : MonoBehaviour
         player.coinsNeeded = level.coinsToOpenGoal;
         cameraFollow.offset = level.cameraOffset;
         cameraFollow.transform.position = level.playerStart + level.cameraOffset;
-        titleText.text = level.title;
-        hintText.text = level.hint;
+        titleText.text = Localization.Get(level.title);
+        hintText.text = Localization.Get(level.hint);
 
         timeLeft = level.timeLimit;
         completePanel.SetActive(false);
@@ -104,14 +104,26 @@ public class LevelLoader : MonoBehaviour
         GameFeel.OnWin(player.transform.position);
         pauseButton.SetActive(false);
         pauseMenu.enabled = false;
-        completeText.text = "Time " + FormatTime(time) + "    Best " + FormatTime(best);
+        completeText.text = string.Format(Localization.Get("time_best"), FormatTime(time), FormatTime(best));
         completePanel.SetActive(true);
         Time.timeScale = 0f;
+    }
+
+    public void WatchAdForTime()
+    {
+        AdsManager.ShowRewarded(AddBonusTime);
+    }
+
+    void AddBonusTime()
+    {
+        timeLeft += AdsManager.instance.data.rewardSeconds;
+        timerText.text = FormatTime(timeLeft);
     }
 
     public void NextLevel()
     {
         Time.timeScale = 1f;
+        AdsManager.TryShowInterstitial();
         if (levelIndex + 1 < levels.Length)
         {
             levelIndex++;

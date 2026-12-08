@@ -11,6 +11,7 @@ public class SaveData
     public float musicVolume = 1f;
     public float soundVolume = 1f;
     public bool effectsOn = true;
+    public int language;
 
     public void Fix()
     {
@@ -21,5 +22,6 @@ public class SaveData
         unlockedLevels = Mathf.Clamp(unlockedLevels, 1, LevelCount + 1);
         musicVolume = Mathf.Clamp01(musicVolume);
         soundVolume = Mathf.Clamp01(soundVolume);
+        language = Mathf.Clamp(language, 0, Localization.LanguageCount - 1);
     }
 }
